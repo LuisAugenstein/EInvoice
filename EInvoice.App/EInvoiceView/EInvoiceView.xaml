@@ -67,7 +67,7 @@
 
                                     <!-- Name field -->
                                     <Label Content="Name:" Width="80" VerticalAlignment="Center" />
-                                    <TextBox Width="150"
+                                    <TextBox Width="200"
                                              Margin="0,0,10,0"
                                              VerticalContentAlignment="Center"
                                              Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
@@ -82,11 +82,11 @@
 
                                     <!-- NetUnitPrice field -->
                                     <Label Content="Betrag (€):" Width="80" VerticalAlignment="Center" />
-                                    <TextBox Width="100"
+                                    <TextBox Width="60"
                                              Margin="0,0,10,0"
                                              VerticalContentAlignment="Center"
                                              HorizontalContentAlignment="Right"
-                                             Text="{Binding NetUnitPrice, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+                                             Text="{Binding NetUnitPrice, UpdateSourceTrigger=PropertyChanged, StringFormat=N2}" />
 
                                     <!-- Remove button -->
                                     <Button Content="🗑"
