@@ -25,7 +25,12 @@ public class EInvoiceService(IOptions<EInvoiceOptions> options) : IEInvoiceServi
                 "Fehler beim Erstellen der E-Rechnung." +
                 $" Bitte überprüfen Sie, ob PDF24 Toolbox {_options.Pdf24ToolboxPath} korrekt installiert ist.");
 
-        var pdf24EinvoicePdfPath = pdf24EInvoiceJsonPath.Replace(".json", ".pdf");
+        var pdf24EinvoicePdfPath = Path.Combine(
+            _options.ArchivePath,
+            $"{eInvoice.InvoiceDate.Date.Year}",
+            eInvoice.Customer.Name,
+            eInvoice.InvoiceNumber + "-" + eInvoice.InvoiceDate.Date.ToString("dd.MM.yyyy") + ".pdf");
+        Directory.CreateDirectory(Path.GetDirectoryName(pdf24EinvoicePdfPath) ?? string.Empty);
         await RunCommand(_options.Pdf24ToolboxPath,
             $"-createInvoice \"{pdf24EInvoiceJsonPath}\" \"{pdf24EinvoicePdfPath}\" -outputType zugferd:xrechnung");
         return pdf24EinvoicePdfPath;
