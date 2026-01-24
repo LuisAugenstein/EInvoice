@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -28,6 +28,8 @@ public partial class EInvoiceViewModel(
 
     [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(CreateEInvoiceCommand))]
     private string? _selectedCustomerName;
+
+    public static string InvoiceNumberTooltip => $"Formatiert als '{DateTime.Now:yy}XXX'";
 
     public IReadOnlyList<string> CustomerNames => options.Value.Customers.Select(c => c.Name).ToList();
     private Customer? SelectedCustomer => _options.Customers.FirstOrDefault(c => c.Name == SelectedCustomerName);

@@ -4,12 +4,14 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EInvoice.App"
+        xmlns:converters="clr-namespace:EInvoice.App.Converters"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         Title="E-Rechnung" Height="600" Width="800">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converters:InvoiceNumberConverter x:Key="InvoiceNumberConverter" />
     </Window.Resources>
 
     <Grid Margin="10" d:DataContext="{d:DesignInstance Type=local:EInvoiceViewModel, IsDesignTimeCreatable=True}">
@@ -26,7 +28,9 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
             <Label Content="Rechnungsnummer:" Width="150" VerticalAlignment="Center" />
             <TextBox Width="300" VerticalAlignment="Center"
-                     Text="{Binding InvoiceNumber }" />
+                     MaxLength="3"
+                     Text="{Binding InvoiceNumber, Converter={StaticResource InvoiceNumberConverter}, UpdateSourceTrigger=PropertyChanged }"
+                     ToolTip="{Binding InvoiceNumberTooltip }" />
         </StackPanel>
 
         <!-- Rechnungsdatum -->
@@ -82,7 +86,7 @@
                                              Margin="0,0,10,0"
                                              VerticalContentAlignment="Center"
                                              HorizontalContentAlignment="Right"
-                                             Text="{Binding NetUnitPrice, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" />
+                                             Text="{Binding NetUnitPrice, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
 
                                     <!-- Remove button -->
                                     <Button Content="🗑"
