@@ -29,6 +29,8 @@ public partial class EInvoiceViewModel(
     [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(CreateEInvoiceCommand))]
     private string? _selectedCustomerName;
 
+    private Customer? _selectedCustomer => _options.Customers.Find(c => c.Name == SelectedCustomerName);
+
     public static string InvoiceNumberTooltip => $"Formatiert als '{DateTime.Now:yy}XXX'";
 
     public IReadOnlyList<string> CustomerNames => options.Value.Customers.Select(c => c.Name).ToList();
@@ -48,7 +50,7 @@ public partial class EInvoiceViewModel(
     {
         Positions.Add(new PositionViewModel
         {
-            Name = "",
+            Name = _selectedCustomer?.PositionPrefix ?? "",
             Quantity = 1,
             NetUnitPrice = 0
         });
