@@ -1,4 +1,4 @@
-﻿<Window x:Class="EInvoice.App.EInvoiceView"
+<Window x:Class="EInvoice.App.EInvoiceView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -82,7 +82,7 @@
                                              Margin="0,0,10,0"
                                              VerticalContentAlignment="Center"
                                              HorizontalContentAlignment="Right"
-                                             Text="{Binding NetUnitPrice, UpdateSourceTrigger=PropertyChanged}" />
+                                             Text="{Binding NetUnitPrice, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" />
 
                                     <!-- Remove button -->
                                     <Button Content="🗑"
