@@ -1,0 +1,49 @@
+<main
+  class="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-6 text-slate-100"
+>
+  <div
+    class="pointer-events-none absolute -top-40 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-48 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <section
+    class="relative flex w-full max-w-md flex-col items-center gap-6 rounded-3xl border border-white/10 bg-white/5 px-10 py-12 text-center shadow-2xl shadow-black/40 backdrop-blur"
+  >
+    <span
+      class="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium tracking-[0.2em] text-emerald-300 uppercase"
+    >
+      EInvoice
+    </span>
+
+    <h1
+      class="bg-linear-to-br from-white to-slate-400 bg-clip-text text-5xl font-semibold tracking-tight text-transparent"
+    >
+      Hello World
+    </h1>
+
+    <p class="text-sm text-slate-400">
+      Angular + Electron<span>@if (platform) { · {{ platform }}}</span>
+    </p>
+
+    @if (versions) {
+      <dl class="grid w-full grid-cols-3 gap-3 border-t border-white/10 pt-6 text-xs">
+        <div class="flex flex-col gap-1">
+          <dt class="text-slate-500">Electron</dt>
+          <dd class="font-medium text-slate-200">{{ versions.electron }}</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="text-slate-500">Chromium</dt>
+          <dd class="font-medium text-slate-200">{{ versions.chrome }}</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="text-slate-500">Node</dt>
+          <dd class="font-medium text-slate-200">{{ versions.node }}</dd>
+        </div>
+      </dl>
+    }
+  </section>
+</main>

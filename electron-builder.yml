@@ -1,0 +1,32 @@
+appId: com.luisaugenstein.einvoice
+productName: EInvoice
+
+directories:
+  output: release
+
+files:
+  - dist/electron/**/*
+  - dist/renderer/**/*
+  - package.json
+
+asar: true
+npmRebuild: false
+
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+
+linux:
+  target:
+    - AppImage
+  category: Office
+  syncDesktopName: true
+
+win:
+  target:
+    - portable
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.finance

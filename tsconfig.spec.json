@@ -1,0 +1,23 @@
+/*
+ * TypeScript config for Vitest test files (used by the editor/typechecking).
+ * The actual test runner is configured in vitest.config.mts.
+ *
+ * Includes specs, shared types, and the TestBed setup file, and enables
+ * Vitest globals via `vitest/globals`.
+ */
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "src/renderer/**/*.d.ts",
+    "src/renderer/**/*.spec.ts",
+    "src/renderer/test-setup.ts",
+    "src/shared/**/*.ts"
+  ]
+}

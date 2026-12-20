@@ -1,0 +1,22 @@
+/*
+ * Shared TypeScript settings for the whole project (Angular renderer, tests,
+ * and Electron main/preload).
+ *
+ * This config is never used directly by a build command. The other tsconfig
+ * files extend it so strictness and target stay consistent across browser and
+ * Node.js code.
+ */
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

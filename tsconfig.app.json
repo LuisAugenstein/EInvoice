@@ -1,0 +1,23 @@
+/*
+ * Angular renderer build config (used by `ng build` and `ng serve`).
+ *
+ * Includes the Angular app and shared types, excludes test files, and disables
+ * ambient Node typings (`types: []`) so browser code cannot accidentally use
+ * Node.js APIs.
+ */
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "src/renderer/**/*.ts",
+    "src/renderer/**/*.d.ts",
+    "src/shared/**/*.ts"
+  ],
+  "exclude": [
+    "src/renderer/**/*.spec.ts"
+  ]
+}
