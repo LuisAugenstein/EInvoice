@@ -15,18 +15,11 @@ npmRebuild: false
 extraResources:
   - from: build/icon.png
     to: icon.png
-
-linux:
-  target:
-    - AppImage
-  category: Office
-  syncDesktopName: true
+  - from: config/einvoice.config.template.jsonc
+    to: config/einvoice.config.template.jsonc
+  - from: config/invoice-template.jsonc
+    to: config/invoice-template.jsonc
 
 win:
   target:
     - portable
-
-mac:
-  target:
-    - dmg
-  category: public.app-category.finance

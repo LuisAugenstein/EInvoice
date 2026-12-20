@@ -10,16 +10,9 @@ public partial class SuccessDialogViewModel(IMailClient mailClient) : Observable
 {
     [ObservableProperty] private string _customerEmail = string.Empty;
     [ObservableProperty] private string _eInvoicePdfPath = string.Empty;
-    public string MailSubject { get; set; } = "Rechnung";
+    public string MailSubject { get; set; } = string.Empty;
 
-    public string MailBody { get; set; } = """
-                                           Sehr geehrter Kunde,
-
-                                           anbei erhalten Sie Ihre Rechnung.
-
-                                           Mit freundlichen Grüßen,
-                                           Jürgen Augenstein
-                                           """;
+    public string MailBody { get; set; } = string.Empty;
 
     [RelayCommand]
     private void OpenPdf()

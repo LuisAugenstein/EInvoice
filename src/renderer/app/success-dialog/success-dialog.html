@@ -1,0 +1,85 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-app-overlay p-6 backdrop-blur-sm"
+>
+  <section
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="success-title"
+    class="w-full max-w-2xl rounded-3xl border border-app-border bg-app-surface-solid p-8 shadow-2xl shadow-black/50"
+  >
+    <div class="flex items-start gap-4">
+      <span
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-app-accent-soft-border bg-app-accent-soft-bg text-xl text-app-accent"
+        aria-hidden="true"
+      >
+        ✓
+      </span>
+      <div>
+        <h2 id="success-title" class="text-xl font-semibold text-app-fg-strong">{{ i18n.success.title }}</h2>
+        <p class="mt-1 text-app-muted">{{ i18n.success.message }}</p>
+      </div>
+    </div>
+
+    <dl class="mt-6 space-y-5 text-sm">
+      <div>
+        <dt class="text-app-muted">{{ i18n.success.pdfFile }}</dt>
+        <dd class="mt-1">
+          <button
+            type="button"
+            (click)="openPdf.emit()"
+            class="cursor-pointer text-left break-all text-app-accent underline decoration-app-accent/40 underline-offset-4 transition hover:text-app-accent-soft-fg hover:decoration-app-accent focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:opacity-70"
+          >
+            {{ state().pdfPath }}
+          </button>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-app-muted">{{ i18n.success.email }}</dt>
+        <dd class="mt-1 text-app-fg">
+          {{ i18n.success.emailPromptBefore }}
+          <strong class="text-app-fg-strong">{{ state().customerEmail }}</strong>
+          {{ i18n.success.emailPromptAfter }}
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-app-muted">{{ i18n.success.subject }}</dt>
+        <dd class="mt-1 font-mono text-app-fg">{{ state().mailSubject }}</dd>
+      </div>
+
+      <div>
+        <dt class="text-app-muted">{{ i18n.success.messageLabel }}</dt>
+        <dd
+          class="mt-1 rounded-xl border border-app-border bg-app-input p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-app-muted"
+        >{{ state().mailBody }}</dd>
+      </div>
+    </dl>
+
+    @if (error()) {
+      <div
+        role="alert"
+        class="mt-5 rounded-xl border border-app-danger-border bg-app-danger-bg px-4 py-3 text-sm whitespace-pre-wrap text-app-danger-fg"
+      >{{ error() }}</div>
+    }
+
+    <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button
+        type="button"
+        (click)="close.emit()"
+        [disabled]="sending()"
+        class="cursor-pointer rounded-xl border border-app-border bg-app-surface px-4 py-2.5 text-sm font-medium text-app-fg transition-all duration-150 hover:border-app-border-strong hover:bg-app-border focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+      >
+        {{ i18n.common.close }}
+      </button>
+      <button
+        type="button"
+        (click)="sendMail.emit()"
+        [disabled]="sending()"
+        class="cursor-pointer rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-emerald-950 transition-all duration-150 hover:bg-emerald-400 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-[0.98] active:bg-emerald-300 disabled:cursor-not-allowed disabled:bg-app-disabled-bg disabled:text-app-disabled-fg disabled:active:scale-100"
+      >
+        {{ sending() ? i18n.success.sendingEmail : i18n.success.sendEmail }}
+      </button>
+    </div>
+  </section>
+</div>

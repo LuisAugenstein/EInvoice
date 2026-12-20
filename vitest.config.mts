@@ -8,5 +8,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['src/renderer/test-setup.ts'],
     include: ['src/renderer/**/*.spec.ts'],
+    passWithNoTests: true,
   },
 });

@@ -1,45 +1,24 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
 # Compiled output
 /dist
 /release
-/tmp
-/out-tsc
-/bazel-out
+/.angular/cache
 
 # Node
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
 
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+# Local generated invoices
+/config/invoices
 
-# Visual Studio Code
+# End-to-end test artifacts
+/test-results
+
+# VS Code (keep shared project config)
 .vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
+!.vscode/launch.json
+!.vscode/tasks.json
 
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
-
-# System files
+# OS files
 .DS_Store
 Thumbs.db

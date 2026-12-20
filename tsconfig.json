@@ -12,9 +12,10 @@
  * Summary of the tsconfig files:
  *   tsconfig.base.json     shared settings for everything
  *   tsconfig.json          Angular/bundler settings (this file)
- *   tsconfig.app.json      Angular renderer build
- *   tsconfig.spec.json     Vitest test files
- *   tsconfig.electron.json Electron main/preload build (Node.js)
+ *   tsconfig.app.json      Angular renderer build (browser environment)
+ *   tsconfig.spec.json     Vitest component tests (browser/jsdom environment)
+ *   tsconfig.e2e.json      Playwright end-to-end tests (Node.js environment)
+ *   tsconfig.electron.json Electron main/preload build (Node.js environment)
  */
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
@@ -40,6 +41,9 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./tsconfig.e2e.json"
     }
   ]
 }
