@@ -1,0 +1,214 @@
+<div class="relative h-screen overflow-hidden bg-app-bg text-app-fg">
+  <div
+    class="pointer-events-none absolute -top-48 -left-24 h-[28rem] w-[28rem] rounded-full bg-emerald-500/15 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -right-24 -bottom-48 h-[28rem] w-[28rem] rounded-full bg-sky-500/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto flex h-full w-full max-w-5xl flex-col px-6 py-8">
+    <header class="mb-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <img src="favicon.svg" alt="" class="h-11 w-11 rounded-2xl shadow-lg shadow-emerald-950/50" />
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight text-app-accent">{{ i18n.app.title }}</h1>
+          <p class="mt-1 text-xs text-app-muted">{{ i18n.app.tagline }}</p>
+        </div>
+      </div>
+
+      <div class="group relative">
+        <button
+          type="button"
+          class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-app-border bg-app-surface text-app-muted transition-all duration-150 hover:border-app-accent-soft-border hover:bg-app-accent-soft-bg hover:text-app-accent-soft-fg focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-95"
+          [attr.aria-label]="i18n.config.infoAriaLabel"
+          aria-describedby="config-info-tooltip"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 16v-4.5" stroke-linecap="round"></path>
+            <path d="M12 8h.01" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <div
+          class="absolute top-full right-0 z-20 hidden pt-1 group-hover:block group-has-[button:focus-visible]:block"
+        >
+          <div
+            id="config-info-tooltip"
+            role="tooltip"
+            class="w-[36rem] max-w-[calc(100vw-3rem)] rounded-2xl border border-app-border bg-app-surface-solid p-4 text-left text-xs shadow-2xl shadow-black/50"
+          >
+          <p class="text-sm font-semibold text-app-fg-strong">{{ i18n.config.infoTitle }}</p>
+          @if (config(); as currentConfig) {
+            <dl class="mt-3 space-y-3">
+              <div>
+                <dt class="font-medium text-app-muted">{{ i18n.config.configFileLabel }}</dt>
+                <dd class="mt-1 flex items-start gap-2">
+                  <code
+                    class="block min-w-0 flex-1 overflow-x-auto rounded-lg border border-app-border bg-app-input px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap text-app-fg [scrollbar-width:thin]"
+                  >
+                    {{ currentConfig.configPath }}
+                  </code>
+                  <button
+                    type="button"
+                    (click)="copyPath('config', currentConfig.configPath)"
+                    class="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-app-border bg-app-surface text-app-muted transition-all duration-150 hover:border-app-accent-soft-border hover:bg-app-accent-soft-bg hover:text-app-accent-soft-fg focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-90"
+                    [attr.aria-label]="
+                      copiedField() === 'config' ? i18n.config.copied : i18n.config.copyConfigPath
+                    "
+                    [title]="
+                      copiedField() === 'config' ? i18n.config.copied : i18n.config.copyConfigPath
+                    "
+                  >
+                    @if (copiedField() === 'config') {
+                      <span aria-hidden="true">✓</span>
+                    } @else {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        class="h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="9" width="10" height="10" rx="2"></rect>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10" stroke-linecap="round"></path>
+                      </svg>
+                    }
+                  </button>
+                </dd>
+              </div>
+              <div>
+                <dt class="font-medium text-app-muted">{{ i18n.config.invoiceTemplateLabel }}</dt>
+                <dd class="mt-1 flex items-start gap-2">
+                  <code
+                    class="block min-w-0 flex-1 overflow-x-auto rounded-lg border border-app-border bg-app-input px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap text-app-fg [scrollbar-width:thin]"
+                  >
+                    {{ currentConfig.invoiceTemplatePath }}
+                  </code>
+                  <button
+                    type="button"
+                    (click)="copyPath('invoiceTemplate', currentConfig.invoiceTemplatePath)"
+                    class="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-app-border bg-app-surface text-app-muted transition-all duration-150 hover:border-app-accent-soft-border hover:bg-app-accent-soft-bg hover:text-app-accent-soft-fg focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-90"
+                    [attr.aria-label]="
+                      copiedField() === 'invoiceTemplate'
+                        ? i18n.config.copied
+                        : i18n.config.copyInvoiceTemplatePath
+                    "
+                    [title]="
+                      copiedField() === 'invoiceTemplate'
+                        ? i18n.config.copied
+                        : i18n.config.copyInvoiceTemplatePath
+                    "
+                  >
+                    @if (copiedField() === 'invoiceTemplate') {
+                      <span aria-hidden="true">✓</span>
+                    } @else {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        class="h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="9" width="10" height="10" rx="2"></rect>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10" stroke-linecap="round"></path>
+                      </svg>
+                    }
+                  </button>
+                </dd>
+              </div>
+            </dl>
+            <p class="mt-3 text-app-muted">{{ i18n.config.infoHint }}</p>
+          }
+          </div>
+        </div>
+      </div>
+    </header>
+
+    @if (loading()) {
+      <section
+        class="flex flex-1 items-center justify-center rounded-3xl border border-app-border bg-app-surface p-12 text-app-muted"
+      >
+        <span
+          class="mr-3 h-5 w-5 animate-spin rounded-full border-2 border-app-accent-soft-border border-t-app-accent"
+          aria-hidden="true"
+        ></span>
+        {{ i18n.common.loadingConfig }}
+      </section>
+    } @else if (loadError()) {
+      <section
+        role="alert"
+        class="my-auto rounded-3xl border border-app-danger-border bg-app-danger-bg p-8 text-app-danger-fg"
+      >
+        <h2 class="text-lg font-semibold">{{ i18n.form.configErrorTitle }}</h2>
+        <p class="mt-3 text-sm leading-relaxed whitespace-pre-wrap text-app-danger-fg/90">{{ loadError() }}</p>
+      </section>
+    } @else {
+      @if (notice(); as currentNotice) {
+        <div
+          role="status"
+          class="mb-6 flex items-start justify-between gap-4 rounded-2xl border border-app-success-border bg-app-success-bg px-5 py-4 text-sm text-app-success-fg"
+        >
+          <span>{{ currentNotice.message }}</span>
+          <button
+            type="button"
+            (click)="dismissNotice()"
+            class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg text-app-success-fg/70 transition-all duration-150 hover:bg-app-accent-soft-bg hover:text-app-success-fg focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-90"
+            [attr.aria-label]="i18n.common.dismissNotification"
+          >
+            ✕
+          </button>
+        </div>
+      }
+
+      @if (actionError()) {
+        <div
+          role="alert"
+          class="mb-6 rounded-2xl border border-app-danger-border bg-app-danger-bg px-5 py-4 text-sm whitespace-pre-wrap text-app-danger-fg"
+        >
+          @for (part of actionErrorParts(); track $index) {
+            @if (part.href) {
+              <a
+                [href]="part.href"
+                target="_blank"
+                rel="noreferrer"
+                class="cursor-pointer font-medium text-app-link underline decoration-app-link/40 underline-offset-2 transition-colors hover:decoration-app-link focus-visible:ring-2 focus-visible:ring-blue-500/60 focus-visible:outline-none"
+                >{{ part.text }}</a
+              >
+            } @else {
+              {{ part.text }}
+            }
+          }
+        </div>
+      }
+
+      <app-invoice-form
+        [customers]="customers()"
+        [creating]="creating()"
+        (create)="createInvoice($event)"
+      />
+    }
+
+    @if (success(); as currentSuccess) {
+      <app-success-dialog
+        [state]="currentSuccess"
+        [sending]="sendingMail()"
+        [error]="dialogError()"
+        (openPdf)="openPdf()"
+        (sendMail)="sendMail()"
+        (close)="closeSuccess()"
+      />
+    }
+  </div>
+</div>

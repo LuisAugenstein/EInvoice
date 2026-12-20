@@ -1,3 +1,24 @@
-bin
-obj
-data-prod
+# Compiled output
+/dist
+/release
+/.angular/cache
+
+# Node
+/node_modules
+npm-debug.log*
+
+# Local generated invoices
+/config/invoices
+
+# End-to-end test artifacts
+/test-results
+
+# VS Code (keep shared project config)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,84 @@
+<div
+  class="grid items-start gap-3 rounded-2xl border border-app-border bg-app-row p-4 sm:grid-cols-[minmax(0,1fr)_6.5rem_12rem_2.75rem]"
+>
+  <div>
+    <label
+      [for]="'position-name-' + position().id"
+      class="mb-1.5 block text-xs font-medium text-app-muted"
+    >
+      {{ i18n.form.positionName }}
+    </label>
+    <input
+      [id]="'position-name-' + position().id"
+      type="text"
+      [attr.value]="position().name"
+      [attr.aria-invalid]="nameError() ? 'true' : null"
+      (input)="onNameInput($event)"
+      (blur)="onNameBlur()"
+      class="w-full rounded-xl border border-app-border bg-app-input-strong px-3 py-2 text-sm text-app-fg-strong transition-colors outline-none hover:border-app-border-strong focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+    />
+    @if (nameError()) {
+      <p class="mt-1 text-xs text-app-danger-soft-fg" role="alert">{{ nameError() }}</p>
+    }
+  </div>
+
+  <div>
+    <label
+      [for]="'position-quantity-' + position().id"
+      class="mb-1.5 block text-xs font-medium text-app-muted"
+    >
+      {{ i18n.form.positionQuantity }}
+    </label>
+    <input
+      [id]="'position-quantity-' + position().id"
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      [attr.value]="position().quantity"
+      [attr.aria-invalid]="quantityError() ? 'true' : null"
+      (keydown)="onQuantityKeydown($event)"
+      (input)="onQuantityInput($event)"
+      (blur)="onQuantityBlur()"
+      class="w-full rounded-xl border border-app-border bg-app-input-strong px-3 py-2 text-right text-sm text-app-fg-strong transition-colors outline-none hover:border-app-border-strong focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+    />
+    @if (quantityError()) {
+      <p class="mt-1 text-xs text-app-danger-soft-fg" role="alert">{{ quantityError() }}</p>
+    }
+  </div>
+
+  <div>
+    <label
+      [for]="'position-price-' + position().id"
+      class="mb-1.5 block text-xs font-medium text-app-muted"
+    >
+      {{ i18n.form.positionPrice }}
+    </label>
+    <input
+      [id]="'position-price-' + position().id"
+      type="text"
+      inputmode="decimal"
+      [attr.value]="position().netUnitPrice"
+      [attr.aria-invalid]="priceError() ? 'true' : null"
+      (keydown)="onPriceKeydown($event)"
+      (input)="onPriceInput($event)"
+      (blur)="onPriceBlur()"
+      class="w-full rounded-xl border border-app-border bg-app-input-strong px-3 py-2 text-right text-sm text-app-fg-strong transition-colors outline-none hover:border-app-border-strong focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+    />
+    @if (priceError()) {
+      <p class="mt-1 text-xs text-app-danger-soft-fg" role="alert">{{ priceError() }}</p>
+    }
+  </div>
+
+  <div class="sm:pt-[22px]">
+    <button
+      type="button"
+      (click)="remove.emit()"
+      [disabled]="!canRemove()"
+      [attr.aria-label]="i18n.form.removePositionAria(index())"
+      [title]="canRemove() ? i18n.form.removePosition : i18n.form.lastPositionRequired"
+      class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-app-danger-soft-border bg-app-danger-soft-bg text-app-danger-soft-fg transition-all duration-150 hover:brightness-105 focus-visible:ring-2 focus-visible:ring-rose-500/60 focus-visible:outline-none active:scale-95 active:brightness-95 disabled:cursor-not-allowed disabled:border-app-border disabled:bg-app-surface disabled:text-app-subtle disabled:hover:brightness-100 disabled:active:scale-100"
+    >
+      <span aria-hidden="true">🗑</span>
+    </button>
+  </div>
+</div>

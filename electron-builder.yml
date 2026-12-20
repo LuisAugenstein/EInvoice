@@ -1,0 +1,25 @@
+appId: com.luisaugenstein.einvoice
+productName: EInvoice
+
+directories:
+  output: release
+
+files:
+  - dist/electron/**/*
+  - dist/renderer/**/*
+  - package.json
+
+asar: true
+npmRebuild: false
+
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+  - from: config/einvoice.config.template.jsonc
+    to: config/einvoice.config.template.jsonc
+  - from: config/invoice-template.jsonc
+    to: config/invoice-template.jsonc
+
+win:
+  target:
+    - portable

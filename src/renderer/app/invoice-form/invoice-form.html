@@ -1,0 +1,116 @@
+<form
+  (submit)="onSubmit($event)"
+  class="flex min-h-0 flex-1 flex-col rounded-3xl border border-app-border bg-app-surface p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-8"
+>
+  <div class="grid gap-5 md:grid-cols-3">
+    <div>
+      <label for="invoice-number" class="mb-2 block text-sm font-medium text-app-fg">
+        {{ i18n.form.invoiceNumber }}
+      </label>
+      <div
+        class="flex items-center overflow-hidden rounded-xl border border-app-border bg-app-input transition-colors hover:border-app-border-strong focus-within:border-emerald-500/60 focus-within:ring-2 focus-within:ring-emerald-500/20"
+      >
+        <span class="border-r border-app-border px-3 py-2.5 font-mono text-sm text-app-muted">
+          {{ yearPrefix }}
+        </span>
+        <input
+          id="invoice-number"
+          name="invoice-number"
+          type="text"
+          inputmode="numeric"
+          maxlength="3"
+          autocomplete="off"
+          [placeholder]="i18n.form.invoiceNumberPlaceholder"
+          [title]="i18n.form.invoiceNumberHint(yearPrefix)"
+          [value]="invoiceNumberSuffix()"
+          (input)="onInvoiceNumberInput($event)"
+          class="min-w-0 flex-1 bg-transparent px-3 py-2.5 font-mono text-sm text-app-fg-strong outline-none placeholder:text-app-subtle"
+        />
+      </div>
+      <p class="mt-1.5 text-xs text-app-subtle">{{ i18n.form.invoiceNumberHint(yearPrefix) }}</p>
+    </div>
+
+    <app-date-picker
+      [label]="i18n.form.invoiceDate"
+      inputId="invoice-date"
+      [value]="invoiceDate()"
+      (valueChange)="invoiceDate.set($event)"
+    />
+
+    <app-select-dropdown
+      [label]="i18n.form.customer"
+      triggerId="customer"
+      [options]="customerOptions()"
+      [value]="selectedCustomerName()"
+      [placeholder]="i18n.form.customerPlaceholder"
+      (valueChange)="selectedCustomerName.set($event)"
+    />
+  </div>
+
+  <section class="mt-8 flex min-h-0 flex-1 flex-col">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold text-app-fg-strong">{{ i18n.form.positions }}</h2>
+    </div>
+
+    <div class="flex min-h-0 flex-1 flex-col overflow-y-auto pr-1">
+      <div class="flex-1 space-y-3">
+        @for (position of positions(); track position.id; let i = $index) {
+          <app-position-row
+            [position]="position"
+            [index]="i + 1"
+            [canRemove]="positions().length > 1"
+            (nameChange)="onPositionNameChange(position.id, $event)"
+            (quantityChange)="onPositionQuantityChange(position.id, $event)"
+            (priceChange)="onPositionPriceChange(position.id, $event)"
+            (remove)="removePosition(position.id)"
+          />
+        }
+      </div>
+
+      <div class="mt-4 flex shrink-0 justify-center pb-1">
+        <button
+          type="button"
+          (click)="addPosition()"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-app-accent-soft-border bg-app-accent-soft-bg px-3.5 py-2 text-sm font-medium text-app-accent-soft-fg transition-all duration-150 hover:brightness-105 hover:shadow-md hover:shadow-emerald-950/10 focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-[0.98] active:brightness-95"
+        >
+          <span aria-hidden="true">＋</span>
+          {{ i18n.form.addPosition }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer
+    class="mt-8 flex flex-col-reverse items-stretch justify-end gap-4 border-t border-app-border pt-6 sm:flex-row sm:items-center"
+  >
+    @if (creating()) {
+      <div class="flex items-center gap-3 text-sm text-app-muted">
+        <span
+          class="h-4 w-4 animate-spin rounded-full border-2 border-app-accent-soft-border border-t-app-accent"
+          aria-hidden="true"
+        ></span>
+        {{ i18n.form.creating }}
+      </div>
+    }
+    <div class="group relative inline-flex" [class.cursor-not-allowed]="!canCreate()">
+      <button
+        type="submit"
+        [disabled]="!canCreate()"
+        [attr.aria-describedby]="!canCreate() && createDisabledReason() ? 'create-disabled-tooltip' : null"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-950/30 transition-all duration-150 hover:bg-emerald-400 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-emerald-500/60 focus-visible:outline-none active:scale-[0.98] active:bg-emerald-300 disabled:pointer-events-none disabled:bg-app-disabled-bg disabled:text-app-disabled-fg disabled:shadow-none"
+      >
+        {{ i18n.form.create }}
+      </button>
+
+      @if (!canCreate() && createDisabledReason()) {
+        <div
+          id="create-disabled-tooltip"
+          role="tooltip"
+          class="pointer-events-none absolute right-0 bottom-full z-20 mb-2 hidden w-72 max-w-[calc(100vw-3rem)] rounded-xl border border-app-border bg-app-surface-solid px-3 py-2 text-left text-xs text-app-fg shadow-2xl shadow-black/50 group-hover:block group-focus-within:block"
+        >
+          {{ createDisabledReason() }}
+        </div>
+      }
+    </div>
+  </footer>
+</form>

@@ -1,0 +1,26 @@
+/*
+ * Electron main/preload build config (used by `npm run build:electron`).
+ *
+ * Extends tsconfig.base.json for shared strictness/target settings, then adds
+ * Node.js-specific options:
+ *   - NodeNext module resolution; package.json is "type": "commonjs", so
+ *     emitted files are CommonJS (required for the sandboxed preload script).
+ *   - Node types only, with no DOM lib, so main/preload cannot use browser APIs.
+ *   - Outputs to dist/electron/ (next to dist/renderer/).
+ *
+ * This config is kept separate from the Angular configs because Electron runs
+ * in Node.js, not in the Angular browser bundle.
+ */
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "dist/electron",
+    "sourceMap": true
+  },
+  "include": ["src/main/**/*.ts", "src/preload/**/*.ts", "src/shared/**/*.ts"]
+}

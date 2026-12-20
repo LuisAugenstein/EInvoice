@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-fg: var(--app-fg);
+  --color-app-fg-strong: var(--app-fg-strong);
+  --color-app-muted: var(--app-muted);
+  --color-app-subtle: var(--app-subtle);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-solid: var(--app-surface-solid);
+  --color-app-input: var(--app-input);
+  --color-app-input-strong: var(--app-input-strong);
+  --color-app-row: var(--app-row);
+  --color-app-border: var(--app-border);
+  --color-app-border-strong: var(--app-border-strong);
+  --color-app-overlay: var(--app-overlay);
+  --color-app-success-bg: var(--app-success-bg);
+  --color-app-success-border: var(--app-success-border);
+  --color-app-success-fg: var(--app-success-fg);
+  --color-app-danger-bg: var(--app-danger-bg);
+  --color-app-danger-border: var(--app-danger-border);
+  --color-app-danger-fg: var(--app-danger-fg);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft-bg: var(--app-accent-soft-bg);
+  --color-app-accent-soft-border: var(--app-accent-soft-border);
+  --color-app-accent-soft-fg: var(--app-accent-soft-fg);
+  --color-app-danger-soft-bg: var(--app-danger-soft-bg);
+  --color-app-danger-soft-border: var(--app-danger-soft-border);
+  --color-app-danger-soft-fg: var(--app-danger-soft-fg);
+  --color-app-disabled-bg: var(--app-disabled-bg);
+  --color-app-disabled-fg: var(--app-disabled-fg);
+  --color-app-link: var(--app-link);
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --app-bg: #020617;
+  --app-fg: #f1f5f9;
+  --app-fg-strong: #ffffff;
+  --app-muted: #94a3b8;
+  --app-subtle: #64748b;
+  --app-surface: rgb(255 255 255 / 0.04);
+  --app-surface-solid: #0f172a;
+  --app-input: rgb(2 6 23 / 0.6);
+  --app-input-strong: rgb(15 23 42 / 0.8);
+  --app-row: rgb(2 6 23 / 0.4);
+  --app-border: rgb(255 255 255 / 0.1);
+  --app-border-strong: rgb(255 255 255 / 0.2);
+  --app-overlay: rgb(2 6 23 / 0.8);
+  --app-success-bg: rgb(2 44 34 / 0.4);
+  --app-success-border: rgb(52 211 153 / 0.25);
+  --app-success-fg: #d1fae5;
+  --app-danger-bg: rgb(76 5 25 / 0.35);
+  --app-danger-border: rgb(251 113 133 / 0.25);
+  --app-danger-fg: #ffe4e6;
+  --app-danger-ring: rgb(251 113 133 / 0.35);
+  --app-accent: #6ee7b7;
+  --app-accent-soft-bg: rgb(52 211 153 / 0.1);
+  --app-accent-soft-border: rgb(110 231 183 / 0.25);
+  --app-accent-soft-fg: #a7f3d0;
+  --app-danger-soft-bg: rgb(244 63 94 / 0.1);
+  --app-danger-soft-border: rgb(251 113 133 / 0.2);
+  --app-danger-soft-fg: #fda4af;
+  --app-disabled-bg: #334155;
+  --app-disabled-fg: #94a3b8;
+  --app-link: #93c5fd;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --app-bg: #f8fafc;
+  --app-fg: #0f172a;
+  --app-fg-strong: #020617;
+  --app-muted: #475569;
+  --app-subtle: #64748b;
+  --app-surface: #ffffff;
+  --app-surface-solid: #ffffff;
+  --app-input: #ffffff;
+  --app-input-strong: #f8fafc;
+  --app-row: #ffffff;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+  --app-overlay: rgb(15 23 42 / 0.45);
+  --app-success-bg: #ecfdf5;
+  --app-success-border: #a7f3d0;
+  --app-success-fg: #065f46;
+  --app-danger-bg: #fff1f2;
+  --app-danger-border: #fecdd3;
+  --app-danger-fg: #9f1239;
+  --app-danger-ring: rgb(190 18 60 / 0.2);
+  --app-accent: #047857;
+  --app-accent-soft-bg: #ecfdf5;
+  --app-accent-soft-border: #a7f3d0;
+  --app-accent-soft-fg: #047857;
+  --app-danger-soft-bg: #fff1f2;
+  --app-danger-soft-border: #fecdd3;
+  --app-danger-soft-fg: #be123c;
+  --app-disabled-bg: #e2e8f0;
+  --app-disabled-fg: #64748b;
+  --app-link: #1d4ed8;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--app-bg);
+  color: var(--app-fg);
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--app-danger-soft-fg);
+}
+
+input[aria-invalid='true']:hover,
+input[aria-invalid='true']:focus {
+  border-color: var(--app-danger-soft-fg);
+}
+
+input[aria-invalid='true']:focus {
+  --tw-ring-color: var(--app-danger-ring);
+}

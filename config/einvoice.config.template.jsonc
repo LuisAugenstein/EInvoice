@@ -1,0 +1,44 @@
+// EInvoice configuration.
+// Fill in your data below. Relative paths are resolved relative to this file.
+{
+  // UI theme: "dark" or "light".
+  "theme": "light",
+
+  // Path to the installed PDF24 Toolbox executable.
+  "pdf24ToolboxPath": "C:\\Program Files\\PDF24\\pdf24-Toolbox.exe",
+
+  // Folder for generated PDFs:
+  // <archivePath>/<year>/<customer name>/<invoice number>-<dd.MM.yyyy>.pdf
+  "archivePath": "invoices",
+
+  // PDF24 invoice template with seller data, layout and output options.
+  "invoiceTemplatePath": "invoice-template.jsonc",
+
+  // Customers selectable in the invoice recipient dropdown.
+  "customers": [
+    {
+      "name": "Musterkunde GmbH",
+      "email": "kunde@example.com",
+      // Optional default name prefix when adding a position.
+      "positionPrefix": "",
+      "address": {
+        "city": "Musterstadt",
+        "street": "Musterstraße 1",
+        "postCode": "12345"
+      }
+    }
+  ],
+
+  // SMTP settings and the required email subject/body shown in the send dialog.
+  "mail": {
+    "smtpServer": "smtp.example.com",
+    // Port 587 uses STARTTLS, port 465 uses implicit TLS.
+    "port": 587,
+    "username": "rechnung@example.com",
+    "password": "change-me",
+    // Optional: override automatic TLS mode (true = implicit TLS).
+    "secure": false,
+    "subject": "Rechnung",
+    "body": "Sehr geehrter Kunde,\n\nanbei erhalten Sie Ihre Rechnung.\n\nMit freundlichen Grüßen,\nMax Mustermann"
+  }
+}
